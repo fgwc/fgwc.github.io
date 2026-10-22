@@ -23,9 +23,6 @@ const portfolioData = {
           <li>Thesis: Near Field Wireless Power Transfer and Focusing using Electromagnetic Metamaterials</li>
         </ul>
         <p>Using numeric methods, optimization, and finite-element simulation tools to design and optimize relevant antenna structures, e.g. COMSOL, HFSS, and the method of moments (MoM). Designs are fabricated in-lab using laser printed circuit board (PCB) prototyping machine. Experimental verification is performed using relevant RF measurement setups.</p>
-        <ul class="cv-bullets">
-          <li>Available for full-time positions starting Nov 2026.</li>
-        </ul>
       `
     },
     {
