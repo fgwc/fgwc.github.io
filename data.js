@@ -134,7 +134,7 @@ const portfolioData = {
       pdfBase64: "cHVibGljYXRpb25zL1dQVF9DYXZpdHktRW5jbG9zZWQucGRm"
     },
     {
-      title: "Physics-Informed Adaptive Model Calibration for Multiphysics Simulation,
+      title: "Physics-Informed Adaptive Model Calibration for Multiphysics Simulation",
       authors: "M. Vohra, <b>F. Chang</b>, and S. Asgari",
       venue: "U.S. Patent Application, assigned to Synopsys Inc. (in progress, 2026)",
       links: []

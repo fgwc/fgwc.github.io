@@ -225,17 +225,18 @@
     .skill-cat { flex: 0 0 auto; }
   }
 
-  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, 1fr); margin-top: 0.5rem; }
-  @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+  .grid { display: grid; gap: 1.15rem; grid-template-columns: repeat(3, 1fr); margin-top: 0.5rem; }
+  @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   .card {
-    background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem;
+    background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 4px; padding: 1.15rem;
     transition: border-color 0.15s ease; display: flex; flex-direction: column;
   }
   .card:hover { border-color: var(--text-muted); }
   .card .year { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 0.35rem; }
-  .card h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--heading-color); }
-  .card p { color: var(--text); font-size: 0.9rem; margin-bottom: 1rem; flex-grow: 1; display: block; list-style-type: none; margin-left: 0; }
-  .card .links { font-family: var(--font-mono); font-size: 0.85rem; }
+  .card h3 { font-size: 1rem; line-height: 1.35; font-weight: 500; margin-bottom: 0.5rem; color: var(--heading-color); }
+  .card p { color: var(--text); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem; flex-grow: 1; display: block; list-style-type: none; margin-left: 0; }
+  .card .links { font-family: var(--font-mono); font-size: 0.82rem; }
 
   .personal-list { list-style: none; padding: 0; margin: 0; }
   .personal-list li { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; color: var(--text); font-size: 0.95rem; }
@@ -296,6 +297,7 @@
   <div class="wrap fade-up">
     <h2>Academic Publications and Patents</h2>
     <div class="timeline" id="publications-container"></div>
+    <div class="timeline-controls" id="pub-controls" style="display: none;"></div>
   </div>
 </section>
 
@@ -428,7 +430,7 @@
 
       if (hasHidden) {
         const controls = document.getElementById(controlsId);
-        controls.innerHTML = `<button class="expand-btn" onclick="toggleHidden(this)">Show More</button>`;
+        controls.innerHTML = `<button class="expand-btn" onclick="toggleHidden(this)">Show All</button>`;
         controls.style.display = 'block';
       }
     }
@@ -436,7 +438,7 @@
     window.toggleHidden = function(btn) {
       const containerSection = btn.closest('section');
       const hiddenItems = containerSection.querySelectorAll('.hidden-item');
-      const isExpanding = btn.textContent === 'Show More';
+      const isExpanding = btn.textContent === 'Show All';
 
       hiddenItems.forEach(item => {
         if (isExpanding) {
@@ -446,13 +448,17 @@
         }
       });
 
-      btn.textContent = isExpanding ? 'Show Less' : 'Show More';
+      btn.textContent = isExpanding ? 'Show Less' : 'Show All';
     };
 
     buildTimelineHTML(d.experience, 2017, 'experience-container', 'exp-controls');
     buildTimelineHTML(d.volunteering, 2020, 'volunteering-container', 'vol-controls');
 
-    const pubHTML = d.publications.map(item => {
+    let pubHTML = '';
+    let hasHiddenPub = false;
+    d.publications.forEach((item, index) => {
+      const isHidden = index >= 4;
+      if (isHidden) hasHiddenPub = true;
       let linksHTML = '';
       if (item.links && item.links.length > 0) {
         linksHTML += item.links.map(link => `<a class="secure-link" data-href="${link.urlBase64}">[${link.label}]</a>`).join(' ');
@@ -460,8 +466,8 @@
       if (item.pdfBase64) {
         linksHTML += ` <a class="secure-pdf" data-pdf="${item.pdfBase64}" title="View PDF">[PDF]</a>`;
       }
-      return `
-        <div class="timeline-item">
+      pubHTML += `
+        <div class="timeline-item ${isHidden ? 'hidden-item' : ''}">
           <div class="meta" style="margin-bottom: 0.15rem;">
             <span class="org" style="font-weight: 400;">${item.title}</span>
           </div>
@@ -472,13 +478,19 @@
           </div>
         </div>
       `;
-    }).join('');
+    });
     document.getElementById('publications-container').innerHTML = pubHTML;
+
+    if (hasHiddenPub) {
+      const controls = document.getElementById('pub-controls');
+      controls.innerHTML = `<button class="expand-btn" onclick="toggleHidden(this)">Show All</button>`;
+      controls.style.display = 'block';
+    }
 
     let projHTML = '';
     let hasHiddenProj = false;
     d.projects.forEach((item, index) => {
-      const isHidden = index >= 4;
+      const isHidden = index >= 6;
       if (isHidden) hasHiddenProj = true;
       projHTML += `
         <div class="card ${isHidden ? 'hidden-item' : ''}">
@@ -492,7 +504,7 @@
 
     if (hasHiddenProj) {
       const controls = document.getElementById('proj-controls');
-      controls.innerHTML = `<button class="expand-btn" onclick="toggleHidden(this)">Show More</button>`;
+      controls.innerHTML = `<button class="expand-btn" onclick="toggleHidden(this)">Show All</button>`;
       controls.style.display = 'block';
     }
 
