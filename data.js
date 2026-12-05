@@ -7,7 +7,7 @@ const portfolioData = {
     linkedinText: "linkedin.com/in/fangwei-c",
     linkedinLinkBase64: "aHR0cHM6Ly9saW5rZWRpbi5jb20vaW4vZmFuZ3dlaS1j",
     githubText: "github.com/fgwc",
-    githubLinkBase64: "aHR0cHM6Ly9naXRodWIuY29tL2Znd2M=",
+    githubLinkBase64: "aHR0cHM6Ly9naXRodWIuY29tL2Znd2M/dGFiPXJlcG9zaXRvcmllcw==",
     scholarText: "Google Scholar Profile",
     scholarLinkBase64: "aHR0cHM6Ly9zY2hvbGFyLmdvb2dsZS5jb20vY2l0YXRpb25zP3VzZXI9OHd0RVFZZ0FBQUFK",
     resumePdfBase64: "Q1ZfZmFuZ3dlaV9jaGFuZy5wZGY="
@@ -51,11 +51,11 @@ const portfolioData = {
   ],
   skills: [
     { category: "Programming Languages", items: "Python, MATLAB, C++, Java" },
-    { category: "Simulation Tools", items: "COMSOL Multiphysics, Ansys HFSS, Ansys Icepak" },
+    { category: "Simulation Tools", items: "COMSOL Multiphysics, Ansys HFSS, Ansys Icepak, MATLAB Antenna Toolbox" },
     { category: "Modeling/Numerical Methods", items: "Finite-element method (FEM), finite-difference time-domain (FDTD), integral equation methods/method of moments (MoM), computational electromagnetics (CEM), thermal simulation, multiphysics simulation, reduced order modeling, surrogate modeling, numeric optimization, computer-aided design (CAD)" },
-    { category: "AI/ML Tools", items: "Tensorflow, Keras, PyTorch, Claude Code" },
-    { category: "Software Tools", items: "Anaconda, Jupyter Notebook, PyCharm, VSCode, Git, Linux, Bash, high performance computing (HPC), LaTeX, Microsoft Office" },
-    { category: "Analog Design/EDA", items: "Cadence Innovus, Cadence Genus, RTL, TCL, Keysight ADS, KiCad" },
+    { category: "AI/ML Tools", items: "Tensorflow, Keras, PyTorch" },
+    { category: "Software Tools", items: "Anaconda, Jupyter Notebook, PyCharm, VSCode, Git, Linux, Bash, high performance computing (HPC), Slurm, LaTeX, Microsoft Office" },
+    { category: "Analog Design/EDA", items: "Keysight ADS, Cadence Innovus/Genus/Xcelium/SimVision, RTL, TCL" },
     { category: "RF/Electronics", items: "Radiofrequency (RF) design, RF equipment, oscilloscope, network analyzer, spectrum analyzer, waveform generator, antenna design, antenna measurement, printed circuit board (PCB) prototyping, digital integrated circuits (IC), laser PCB etching" },
     { category: "Manufacturing/Other", items: "3-D printing, composite materials, machining" },
     { category: "Subject Areas", items: "Electromagnetics, physics, metamaterials, wireless power" }
@@ -119,6 +119,12 @@ const portfolioData = {
   ],
   publications: [
     {
+      title: "Physics-Informed Surrogate Modeling for Thermal Analysis of Electronic Packages",
+      authors: "<b>F. Chang</b>, M. Vohra, S. Asgari, and K. Gavini",
+      venue: "2027 ASME VVUQ Symposium, Nashville, United States (abstract accepted)",
+      links: []
+    },
+    {
       title: "Wireless Power Transfer Using a Cavity-Enclosed Impedance Metawire Structure",
       authors: "<b>F. Chang</b> and G. V. Eleftheriades",
       venue: "2026 IEEE International Symposium on Antennas and Propagation, Detroit, United States",
@@ -128,8 +134,8 @@ const portfolioData = {
       pdfBase64: "cHVibGljYXRpb25zL1dQVF9DYXZpdHktRW5jbG9zZWQucGRm"
     },
     {
-      title: "Physics-Informed Adaptive Model Calibration Using Operating Regime Detection System for Multiphysics Simulations",
-      authors: "M. Vohra, S. Asgari, and <b>F. Chang</b>",
+      title: "Physics-Informed Adaptive Model Calibration for Multiphysics Simulation,
+      authors: "M. Vohra, <b>F. Chang</b>, and S. Asgari",
       venue: "U.S. Patent Application, assigned to Synopsys Inc. (in progress, 2026)",
       links: []
     },
